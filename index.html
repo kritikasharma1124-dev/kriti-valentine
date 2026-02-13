@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Love Quest Ultimate</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Poppins:wght@300;500;700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #000;
+            font-family: 'Poppins', sans-serif;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .app {
+            width: 380px;
+            height: 92dvh;
+            background: linear-gradient(180deg, #2b1055, #000);
+            border-radius: 30px;
+            box-shadow: 0 0 40px #ff00cc;
+            padding: 20px;
+            position: relative;
+            overflow: auto;
+            display: none;
+        }
+
+        h1 {
+            font-family: 'Press Start 2P';
+            font-size: 15px;
+            text-align: center;
+            color: #ffcc00;
+            margin-bottom: 8px;
+        }
+
+        .round-title {
+            text-align: center;
+            margin: 10px 0;
+            color: #ff66cc;
+            font-size: 13px;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .course {
+            display: none;
+        }
+
+        .option {
+            background: linear-gradient(45deg, #ff00cc, #3333ff);
+            padding: 10px;
+            margin: 6px 0;
+            border-radius: 10px;
+            cursor: pointer;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .option:hover {
+            transform: scale(1.05);
+        }
+
+        #finalScreen,
+        #gameOver {
+            text-align: center;
+            display: none;
+            margin-top: 10px;
+        }
+
+        #loadingScreen {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: #111;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 5;
+        }
+
+        .loader {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #333;
+            border-top: 5px solid #ff00cc;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 15px;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        #countdown {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 60px;
+            font-family: 'Press Start 2P';
+            display: none;
+            z-index: 4;
+        }
+
+        .hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .heart {
+            position: absolute;
+            animation: float 6s linear infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-10vh);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="app" id="app">
+
+        <div id="loadingScreen">
+            <div class="loader"></div>
+            <p>Downloading Love Quest from App Store...</p>
+        </div>
+
+        <div id="countdown">3</div>
+
+        <h1>💖 LOVE QUEST 💖</h1>
+
+        <p style="text-align:center;font-size:12px;margin-bottom:6px;">
+            🎵 Tap play for our song 🎵
+        </p>
+
+        <!-- ✅ SPOTIFY PLAYER -->
+        <div style="margin-bottom:12px;">
+            <iframe style="border-radius:12px"
+                src="https://open.spotify.com/embed/album/2IYQwwgxgOIn7t3iF6ufFD?utm_source=generator" width="100%"
+                height="80" frameBorder="0"
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+            </iframe>
+        </div>
+
+        <div class="round-title" id="roundTitle">Round 1: Food Compatibility Test 🍽️</div>
+
+        <div class="stats">
+            <div id="lives">❤️❤️❤️</div>
+            <div id="score">Score: 0</div>
+        </div>
+
+        <!-- ROUND 1 -->
+        <div id="course1" class="course">
+            <h3>🥞 Breakfast?</h3>
+            <div class="option" onclick="checkAnswer(1,'A')">Bread Pakora</div>
+            <div class="option" onclick="checkAnswer(1,'B')">Omelette</div>
+            <div class="option" onclick="checkAnswer(1,'C')">Pancakes</div>
+            <div class="option" onclick="checkAnswer(1,'D')">French Toast</div>
+            <div class="option" onclick="checkAnswer(1,'E')">Fruit Salad</div>
+        </div>
+
+        <div id="course2" class="course">
+            <h3>🍛 Lunch?</h3>
+            <div class="option" onclick="checkAnswer(2,'A')">Malai Kofta, Dal Makhni, Chicken Curry</div>
+            <div class="option" onclick="checkAnswer(2,'B')">Paneer Curry, Dal Tadka, Goat Curry</div>
+            <div class="option" onclick="checkAnswer(2,'C')">Eating at Godavari</div>
+            <div class="option" onclick="checkAnswer(2,'D')">Eating at Peppino Dosa</div>
+        </div>
+
+        <div id="course3" class="course">
+            <h3>🌙 Dinner?</h3>
+            <div class="option" onclick="checkAnswer(3,'A')">Chicken Biryani</div>
+            <div class="option" onclick="checkAnswer(3,'B')">Eating at Punjab</div>
+            <div class="option" onclick="checkAnswer(3,'C')">Alloo Paratha</div>
+            <div class="option" onclick="checkAnswer(3,'D')">Kichardi</div>
+        </div>
+
+        <!-- ROUND 2 -->
+        <div id="course4" class="course">
+            <h3>🌍 Favorite Cuisine?</h3>
+            <div class="option" onclick="checkAnswer(4,'A')">Indian</div>
+            <div class="option" onclick="checkAnswer(4,'B')">Asian</div>
+            <div class="option" onclick="checkAnswer(4,'C')">Italian</div>
+            <div class="option" onclick="checkAnswer(4,'D')">Mexican</div>
+            <div class="option" onclick="checkAnswer(4,'E')">Mediterranean</div>
+        </div>
+
+        <div id="course5" class="course">
+            <h3>💃 What I Do When Alone?</h3>
+            <div class="option" onclick="checkAnswer(5,'A')">Call Mom Dad</div>
+            <div class="option" onclick="checkAnswer(5,'B')">Call Neeti</div>
+            <div class="option" onclick="checkAnswer(5,'C')">Hit Gym</div>
+            <div class="option" onclick="checkAnswer(5,'D')">Dance</div>
+            <div class="option" onclick="checkAnswer(5,'E')">Watch Kyuki</div>
+        </div>
+
+        <div id="course6" class="course">
+            <h3>🚗 Favorite Thing To Do?</h3>
+            <div class="option" onclick="checkAnswer(6,'A')">Long Drives Near Nature</div>
+            <div class="option" onclick="checkAnswer(6,'B')">Shopping</div>
+            <div class="option" onclick="checkAnswer(6,'C')">Salon</div>
+            <div class="option" onclick="checkAnswer(6,'D')">Organizing Closet</div>
+        </div>
+
+        <div id="course7" class="course">
+            <h3>🌹 V-Day Expectation?</h3>
+            <div class="option" onclick="checkAnswer(7,'A')">Bring Me Roses</div>
+            <div class="option" onclick="checkAnswer(7,'B')">Balloons</div>
+            <div class="option" onclick="checkAnswer(7,'C')">Take Me Out</div>
+            <div class="option" onclick="checkAnswer(7,'D')">Make Me Breakfast</div>
+            <div class="option" onclick="checkAnswer(7,'E')">All Of The Above</div>
+            <div class="option" onclick="checkAnswer(7,'F')">None Of The Above</div>
+        </div>
+
+        <div id="finalScreen">
+            <h2>💖 YOU WON 💖</h2>
+            <p>You are my bestfriend, my safe space and my soulmate ❤️</p>
+            <p>I love you for who you are!!!</p>
+            <p>And yes... we're going to Maggiano's 😏🍝</p>
+        </div>
+
+        <div id="gameOver">
+            <h2>💔 GAME OVER</h2>
+            <p>No winning kiss 😜</p>
+            <button onclick="location.reload()">Restart</button>
+        </div>
+
+        <div class="hearts" id="hearts"></div>
+
+    </div>
+
+    <script>
+        let current = 1, lives = 3, score = 0;
+        const correct = { 1: 'B', 2: 'D', 3: 'C', 4: 'E', 5: 'D', 6: 'A', 7: 'E' };
+
+        window.onload = () => {
+            document.getElementById("app").style.display = "block";
+            setTimeout(() => {
+                document.getElementById("loadingScreen").style.display = "none";
+                startCountdown();
+            }, 2500);
+        };
+
+        function startCountdown() {
+            let count = 3;
+            let cd = document.getElementById("countdown");
+            cd.style.display = "flex";
+            cd.innerText = count;
+            let int = setInterval(() => {
+                count--;
+                if (count <= 0) {
+                    clearInterval(int);
+                    cd.style.display = "none";
+                    startGame();
+                    return;
+                }
+                cd.innerText = count;
+            }, 1000);
+        }
+
+        function startGame() {
+            document.getElementById("course1").style.display = "block";
+        }
+
+        function checkAnswer(course, opt) {
+            if (opt === correct[course]) {
+                score += 10;
+                document.getElementById("score").innerText = "Score: " + score;
+                document.getElementById("course" + course).style.display = "none";
+                current++;
+
+                if (current == 4) {
+                    document.getElementById("roundTitle").innerText = "Round 2: How Well Do You Know Me? 💖";
+                }
+
+                if (current <= 7) {
+                    document.getElementById("course" + current).style.display = "block";
+                } else {
+                    document.getElementById("finalScreen").style.display = "block";
+                    confetti({ particleCount: 200, spread: 100 });
+                }
+            } else {
+                lives--;
+                document.getElementById("lives").innerText = "❤️".repeat(lives);
+                if (lives === 0) {
+                    document.querySelectorAll('.course').forEach(c => c.style.display = "none");
+                    document.getElementById("gameOver").style.display = "block";
+                }
+            }
+        }
+
+        setInterval(() => {
+            let h = document.createElement("div");
+            h.className = "heart";
+            h.innerText = "💓";
+            h.style.left = Math.random() * 100 + "%";
+            h.style.fontSize = (Math.random() * 20 + 10) + "px";
+            document.getElementById("hearts").appendChild(h);
+            setTimeout(() => h.remove(), 6000);
+        }, 600);
+    </script>
+
+</body>
+
+</html>
